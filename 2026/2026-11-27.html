@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="블루투스 타이핑과 전원 관리가 편한 피코 2 W(메모장·리더기)를 실전 기기로 쓰고, 성능 좋은 Raspberry Pi Zero 2 W를 상시전원 메인 허브 서버로 승격시켜 피코 기기들과 킨들 KOReader OPDS 서재까지 하나로 통합한 기록">
+    <meta name="author" content="HML">
+    <title>Pi Zero 2 W를 책상 위 메인 서버로 — 피코 메모장·리더기·고양이 로봇·엠비언트·킨들 OPDS 통합기 — mindsoap</title>
+    <link href="/css/bootstrap.css" rel="stylesheet">
+    <link href="/css/3-col-portfolio.css" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:site_name" content="mindsoap">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Pi Zero 2 W를 책상 위 메인 서버로 — 피코 메모장·리더기·고양이 로봇·엠비언트·킨들 OPDS 통합기 — mindsoap">
+    <meta property="og:description" content="블루투스 타이핑과 전원 관리가 편한 피코 2 W(메모장·리더기)를 실전 기기로 쓰고, 성능 좋은 Raspberry Pi Zero 2 W를 상시전원 메인 허브 서버로 승격시켜 피코 기기들과 킨들 KOReader OPDS 서재까지 하나로 통합한 기록">
+    <meta property="og:url" content="https://mindsoap.net/2026/2026-11-27.html">
+    <meta property="og:image" content="https://mindsoap.net/images/2026-11-27.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="/js/site.js" defer></script>
+</head>
+    <body>
+        <div id="headers"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h1 class="page-header">Pi Zero 2 W를 책상 위 메인 서버로 — 피코 메모장·리더기·고양이 로봇·엠비언트·킨들 OPDS 통합기 <small>2026-11-27</small></h1>
+        </div>
+      </div>
+      <div class="row">
+      <div class="post">
+      <p>
+        <strong>Raspberry Pi Zero 2 W (Main Hub Server) + Pico 2 W (Notepad BT · Reader) + Pico Audio Ambient + Cat Robot + Kindle KOReader OPDS</strong><br>
+        <br>
+        <img src="/images/2026-11-27.jpg" alt="상시전원 메인 허브로 동작 중인 Raspberry Pi Zero 2 W와 Waveshare 2.7인치 e-Paper HAT 피코 허브 상태 화면, 그리고 옆에 놓인 4.2인치 Pico Reader"><br>
+        <br>
+        <strong>1. "제로는 메모장이 아니라 서버로 써야 하는 거구만" — 역할 분담의 재발견</strong><br>
+        얼마 전 <a href="/2026/2026-11-24.html">Pi Zero 2 W 라이터덱</a>까지 만들어서 아주 잘 쓰고 있었는데, 그사이 C SDK + BLE HID 키보드 드라이버로 다시 다듬은 <strong>Pico 2 W</strong> 기기들(2.13인치 <code>pico-notepad-bt</code>, 4.2인치 <code>pico-reader</code>)을 실전 투입해 보면서 꽤 중요한 사실을 하나 깨달았다.<br>
+        <br>
+        예전 <a href="/2026/2026-11-17.html">피코 2 W 미니 메모장</a> 때는 초소형 유선 키패드만 써서 아쉬웠는데, 알고 보니 피코만으로도 블루투스 키보드를 물린 한글/영문 타이핑과 Flash 문서 저장, 책 읽기가 놀라울 정도로 쾌적하게 돌아간다. 무엇보다 피코는 리눅스 OS가 없는 MCU라 전원만 꽂으면 1초 만에 켜지고, 다 쓰고 바로 전원을 뽑아버려도 SD 카드 파일시스템이 깨질 걱정이 없다. <strong>전원 관리가 압도적으로 편한 것</strong>이다.<br>
+        <br>
+        반면 <strong>Raspberry Pi Zero 2 W</strong>는 64GB microSD와 리눅스, 쓸 만한 CPU/Wi-Fi 성능을 갖추고 있으면서도 상시전원 소비전력이 <strong>1W 안팎</strong>(한 달 전기세 몇십~백 원대)밖에 안 된다. 매번 <code>poweroff</code> 안전 종료를 신경 쓰면서 들고 다니는 메모장으로 쓰는 것보다, <strong>전원을 상시로 꽂아두고 책상 위 메인 허브 서버로 굴리는 편</strong>이 훨씬 합리적이다.<br>
+        <br>
+        그래서 역할을 완전히 다시 나눴다. 타이핑과 독서 실전 단말은 전원 관리가 쉬운 피코들에게 맡기고, 성능 좋은 Pi Zero 2 W에는 공유기에서 고정 IP(<code>192.168.179.100</code>)를 할당해 <a href="/2026/2026-11-19.html">피코 IoT 생태계</a>는 물론 킨들까지 전부 한 몸으로 묶는 책상 위 메인 서버로 개편했다.<br>
+        <br>
+        <strong>2. 피코 메모 자동 백업 &amp; Google Docs 푸시 허브</strong><br>
+        <br>
+        <img src="/images/2026-11-27-01.jpg" alt="모니터 위 JR 교토역 미니어처 옆에 놓인 반투명 3D 프린팅 케이스의 2.13인치 Pico Notepad BT 시계 및 블루투스 대기 화면"><br>
+        <br>
+        2.13인치 <strong>Pico Notepad BT</strong>(메모 3슬롯, BLE 키보드, 5종 데스크 시계/대기화면)와 4.2인치 <strong>Pico Reader</strong>(책 4슬롯 + 메모장, BLE 키보드)는 수시로 전원을 껐다 켰다 하는 기기들이다. 그래서 제로가 피코에 접속하는 방식 대신, <strong>피코가 제로로 밀어넣는(Push) 단방향 구조</strong>로 설계했다.<br>
+        <br>
+        - <strong>자동 백업 트리거</strong>: 부팅 직후, 잠금(<code>/lock</code>)이나 종료(<code>ESC</code>) 시, 그리고 유휴 상태(60~90초)가 되면 변경된 슬롯의 메모만 집 LAN 안의 제로(<code>:8080</code>)로 가벼운 평문 HTTP POST로 쏜다. 피코가 구글 서버에 무거운 HTTPS/TLS로 직접 붙을 때보다 훨씬 빠르고 메모리 부담이 없다. (물론 <code>/s</code>나 <code>Ctrl+G</code>로 즉시 푸시도 가능)<br>
+        - <strong>중복 제거 아카이브 &amp; Google Docs 푸시</strong>: 제로는 64GB 저장공간에 SHA-256 해시로 변경 여부를 가려 로컬 아카이브에 차곡차곡 저장해 두고, 기본 15분 유휴 뒤(또는 웹 UI/버튼 수동 실행 시) 알아서 <strong>Google Docs</strong>로 밀어 올린다.<br>
+        - <strong>오프라인 자급자족 &amp; 무선 공존 보완</strong>: 혹시 제로가 잠깐 꺼져 있어도 피코 자체 Flash 저장과 기존 Google Docs 직접 우회 전송이 그대로 살아 있어 먹통이 되지 않는다. 부팅 직후 BLE 키보드 스캔과 같은 무선 칩(CYW43)으로 Wi-Fi를 동시에 잡느라 타임아웃이 나던 문제도 연결 대기시간을 12초로 늘리고 <code>netif_set_default</code>를 명시해서 깔끔하게 잡았다.<br>
+        <br>
+        <strong>3. 킨들 KOReader OPDS &amp; 피코 공용 통합 서재 (<code>/opds</code>)</strong><br>
+        제로의 64GB 용량을 본격적인 개인 서재로 쓰기 위해 Calibre-Web 같은 무거운 별도 서버를 띄우는 대신, 기존 <code>pi-reader</code> 웹 UI(<code>:8080</code>)에 <strong>초경량 OPDS 1.2 카탈로그(<code>/opds</code>)</strong>를 직접 내장했다.<br>
+        이제 웹 UI에서 책 파일을 <strong>딱 한 번만 올려두면</strong> 집 안의 모든 E-ink 기기가 각자 방식대로 꺼내 읽을 수 있다.<br>
+        <br>
+        - <strong>킨들 (KOReader OPDS)</strong>: KOReader 상단 메뉴 → <code>돋보기 → OPDS 카탈로그 → +</code>에 <code>http://192.168.179.100:8080/opds</code> 주소만 등록해 두면 제로에 들어있는 <code>.epub</code>, <code>.pdf</code>, <code>.cbz</code>, <code>.txt</code>, <code>.mobi</code> 책들이 <strong>EPUB 표지·저자·제목 검색</strong>까지 포함해 그대로 뜬다. 64KB 청크 스트리밍 전송이라 Pi Zero의 512MB RAM으로도 버벅임 없이 킨들에 바로 내려받고, 심지어 내가 쓴 메모와 피코에서 수집된 메모까지 <code>/opds/notes</code> 메뉴로 킨들에서 꺼내 읽을 수 있다.<br>
+        - <strong>4.2" Pico Reader &amp; 2.13" Pico Notepad BT</strong>: 피코들은 용량과 파싱 한계 때문에 <code>.epub</code>을 직접 못 읽고 Flash 슬롯 크기 제한(<code>448KB</code> / <code>512KB</code>)도 있다. 그래서 제로가 중간에서 <strong><code>.epub → UTF-8 .txt</code> 자동 변환 + 한글 문자가 반으로 잘리지 않는 UTF-8/줄바꿈 안전 분할</strong>까지 대신 처리해 준다. 4.2인치에서는 홈 메뉴 <code>6. 제로 서재에서 책 받기</code>, 2.13인치에서는 메모장에 <code>/books</code>만 치면 Wi-Fi로 받아와 바로 읽는다.<br>
+        <br>
+        <strong>4. 피코 엠비언트 사운드 머신 &amp; 고양이 로봇까지 한 화면에</strong><br>
+        <br>
+        <img src="/images/2026-11-27-02.jpg" alt="반투명 3D 프린팅 스탠드에 끼워져 LINE OUT 오디오 케이블이 연결된 Pimoroni Pico Audio Pack 엠비언트 사운드 머신"><br>
+        <br>
+        허브를 세운 김에 책상 위 나머지 피코 두 녀석도 한꺼번에 엮었다.<br>
+        <br>
+        - <strong>피코 엠비언트 사운드 머신 (<code>Pico Audio</code>)</strong>: Pimoroni Pico Audio Pack으로 만들어 둔 책상 위 엠비언트 머신(<code>test-pico</code>)은 원래 MicroPython RAM 한계 때문에 빗소리·모닥불·파도·귀뚜라미·432Hz/528Hz·Lorenz 카오스 등 15종 내장 신스를 4초 심리스 루프로 돌리고 있었다. 여기에 제로 연동을 붙여서 부팅 시 자기 IP를 제로에 자동 등록하고, <strong>제로 이잉크 화면과 웹 UI에서 씬 전환·볼륨 조절·완전 음소거(<code>GP22</code> 앰프 차단)</strong>까지 조작할 수 있게 만들었다. 게다가 제로 64GB에 긴 <code>.wav</code>/<code>.mp3</code> 음원을 올려두면 <code>16kHz 모노 PCM</code>으로 변환해 피코로 실시간 스트리밍까지 쏴주니 4초 루프 반복감도 해결된다. (물론 제로가 꺼지면 원래 내장 15종 신스로 알아서 복귀)<br>
+        - <strong>고양이 로봇 (<code>Cat Robot</code>)</strong>: <a href="/2026/2026-11-15.html">탁상시계</a>와 <a href="/2026/2026-11-16.html">클라우드 두뇌</a>를 달아둔 Pico W 고양이 로봇도 펌웨어를 건드리지 않고 기존 LAN API(<code>/api/status</code>, <code>/api/cmd</code>)를 그대로 제로 허브에 물렸다. 맨 위 사진 속 허브 화면처럼 <code>[Cat] ON 9.12V | DESK 10.0cm</code> 식으로 배터리 전압·모드·초음파 거리 상태가 한 줄로 체크되고, 웹 UI나 키보드로 <code>야옹</code>, <code>댄스</code>, <code>꾹꾹이</code> 같은 퀵 호출도 날릴 수 있다.<br>
+        <br>
+        <strong>5. 상시전원 데스크 허브에 맞춘 통합 UI 개편 &amp; 마무리</strong><br>
+        제로가 들고 다니는 타자기에서 상시전원 데스크 허브로 역할이 바뀌고 나니, 기존에 있던 "3분 지나면 잠금화면 / 키 누르면 해제" 이중 구조가 오히려 메뉴가 두 번 겹쳐서 헷갈렸다.<br>
+        그래서 잠금화면 개념을 아예 없애고, <strong>원하는 화면에 들어가면 계속 그 화면이 데스크 상시 화면으로 유지되는 1단계 통합 메뉴</strong>로 싹 정리했다.<br>
+        <br>
+        - <strong>부팅 기본 화면은 <code>피코 허브 상태(HUB)</code></strong>: 켜지자마자 Ambient·고양이·피코 메모 수신 현황·서재 책/오디오 개수가 한눈에 뜨고 2분마다 자동 갱신된다.<br>
+        - <strong><code>KEY1</code> 하나로 통합 메뉴</strong>: 본체 물리 버튼 1번(또는 <code>Ctrl+M</code>)만 누르면 피코 허브 / 시계·날씨 달력 / 엠비언트 리모컨 / 데스크 위젯 4종(불어 단어·포스트잇·봇 표정·책 구절) / 불어 단어장 / 리더기 / 메모·AI / 시스템 상태 / 터미널을 자유롭게 오간다. 화면 변화가 60초간 없으면 내용은 그대로 띄워둔 채 e-Paper 구동 전원만 절전 처리한다.<br>
+        <br>
+        맨 위 사진 속 E-ink 화면에 찍힌 것처럼 <strong>책 26권, 오디오 6곡, 피코 메모 <code>[DocsOK]</code>, 엠비언트와 고양이 로봇 상태</strong>까지 2.7인치 작은 화면 한 장에 전부 모여 있는 걸 보니 이제야 진짜 제로 본분을 찾은 느낌이다.<br>
+        각자 따로 놀던 피코 고양이, 피코 메모장, 피코 리더, 피코 엠비언트, 그리고 킨들까지 — 1W 남짓 먹는 Pi Zero 2 W를 상시전원 서버로 세워두니 책상 위 작은 기기들이 비로소 하나의 홈 랩 생태계로 깔끔하게 완성됐다. ㅋㅋ<br>
+      </p>
+      </div>
+      </div>
+      <div class="row text-center year-nav-row">
+        <div id="footers"></div>
+      </div>
+    </div>
+    <div class="container">
+      <hr>
+      <footer>
+        <div class="row">
+          <div class="col-lg-12">
+            <p>Copyright &copy; mindsoap.net  <span id="getCurrentDate"></span></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      document.getElementById("getCurrentDate").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
