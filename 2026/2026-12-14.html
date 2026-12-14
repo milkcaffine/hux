@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="태어나서 처음 해본 납땜으로 Raspberry Pi Pico 이잉크 리더기에 배터리 슬라이드 스위치와 화면 넘김 버튼을 달고, 기판 손상 없이 동작 확인까지 마친 기록">
+    <meta name="author" content="HML">
+    <title>첫 납땜 도전 — 피코 E-Book 리더에 배터리 스위치와 페이지 넘김 버튼 달기 — mindsoap</title>
+    <link href="/css/bootstrap.css" rel="stylesheet">
+    <link href="/css/3-col-portfolio.css" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:site_name" content="mindsoap">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="첫 납땜 도전 — 피코 E-Book 리더에 배터리 스위치와 페이지 넘김 버튼 달기 — mindsoap">
+    <meta property="og:description" content="태어나서 처음 해본 납땜으로 Raspberry Pi Pico 이잉크 리더기에 배터리 슬라이드 스위치와 화면 넘김 버튼을 달고, 기판 손상 없이 동작 확인까지 마친 기록">
+    <meta property="og:url" content="https://mindsoap.net/2026/2026-12-14.html">
+    <meta property="og:image" content="https://mindsoap.net/images/2026-12-14.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="/js/site.js" defer></script>
+</head>
+    <body>
+        <div id="headers"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h1 class="page-header">첫 납땜 도전 — 피코 E-Book 리더에 배터리 스위치와 페이지 넘김 버튼 달기 <small>2026-12-14</small></h1>
+        </div>
+      </div>
+      <div class="row">
+      <div class="post">
+      <p>
+        <strong>Raspberry Pi Pico + 1.54-inch E-Paper Display (Pico E-Book Reader) + Waveshare LiPo Battery + Slide Switch &amp; Tactile Button</strong><br>
+        <br>
+        <img src="/images/2026-12-14.jpg" alt="커팅 매트 위에서 1.54인치 이잉크 화면에 Pico E-Book Reader 안내가 떠 있고, 납땜으로 연결한 슬라이드 스위치와 택트 버튼·리튬 배터리·피코 보드가 놓인 모습"><br>
+        <br>
+        <strong>1. 첫 납땜으로 배터리 스위치랑 화면 넘김 버튼까지</strong><br>
+        태어나서 처음 납땜을 해 봤다. Raspberry Pi Pico에 1.54인치 이잉크 디스플레이를 물려 만든 <strong>Pico E-Book Reader</strong>에 배터리 전원용 슬라이드 스위치를 달고, 화면을 넘기는 택트 버튼까지 직접 납땜해서 붙였다.<br>
+        <br>
+        짧게 누르면 다음 페이지(<code>S:NEXT</code>), 0.6초 길게 누르면 이전 페이지(<code>L:PREV</code>)로 동작하게 연결했는데, 스위치를 켜니 화면에 안내 페이지(<code>1/3</code>)가 깔끔하게 뜨면서 바로 잘 돌아간다. ㅋㅋ<br>
+        <br>
+        <strong>2. 기판에 빵구 안 나고 일단 성공 ㅋㅋ</strong><br>
+        <br>
+        <img src="/images/2026-12-14-01.jpg" alt="인두기와 브라스 팁 클리너, 헬핑 핸즈 집게가 놓인 책상 위에서 첫 납땜을 마친 피코 E-Book 리더 회로를 테스트하는 모습"><br>
+        <br>
+        캡톤 테이프며 배선이며 아직은 여기저기 너덜너덜하지만, 첫 납땜에서 제일 걱정했던 <strong>기판에 빵구(패드 손상) 안 나고</strong> 한 번에 동작해서 일단 성공이다. ㅋㅋ<br>
+        처음 해 보는 거라 인두기 팁(tip)에 대해서도 잘 모르고 기본 팁으로 작업했는데, 피코 패드 간격에 대고 납땜하다 보니 다음에는 <strong>더 정밀한(가는) 팁</strong>을 사서 작업해야겠다는 생각이 들었다.<br>
+        <br>
+        <strong>3. 다음은 잘 접어서 케이스 만들기</strong><br>
+        지금은 Waveshare LiPo 배터리랑 충전 모듈, 스위치, 버튼, 선들이 다 흩어져 있어서 너덜너덜한 상태다. 일단 동작 확인은 끝났으니, 다음에는 이 배선들을 잘 접고 정리해서 들어갈 만한 케이스를 만들어 봐야겠다.<br>
+      </p>
+      </div>
+      </div>
+      <div class="row text-center year-nav-row">
+        <div id="footers"></div>
+      </div>
+    </div>
+    <div class="container">
+      <hr>
+      <footer>
+        <div class="row">
+          <div class="col-lg-12">
+            <p>Copyright &copy; mindsoap.net  <span id="getCurrentDate"></span></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      document.getElementById("getCurrentDate").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
