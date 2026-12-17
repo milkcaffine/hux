@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WeAct Studio 3.7인치 이잉크 패널과 Raspberry Pi Pico로 만든 1버튼 자작 이북리더를 3D 프린팅 케이스에 조립하고 실제품과 나란히 비교해 본 기록">
+    <meta name="author" content="HML">
+    <title>3.7인치 이잉크 + 피코 1버튼 이북리더 — 실제품이랑 비교해 보니 껌상자 그 자체 ㅋㅋ — mindsoap</title>
+    <link href="/css/bootstrap.css" rel="stylesheet">
+    <link href="/css/3-col-portfolio.css" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:site_name" content="mindsoap">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="3.7인치 이잉크 + 피코 1버튼 이북리더 — 실제품이랑 비교해 보니 껌상자 그 자체 ㅋㅋ — mindsoap">
+    <meta property="og:description" content="WeAct Studio 3.7인치 이잉크 패널과 Raspberry Pi Pico로 만든 1버튼 자작 이북리더를 3D 프린팅 케이스에 조립하고 실제품과 나란히 비교해 본 기록">
+    <meta property="og:url" content="https://mindsoap.net/2026/2026-12-17.html">
+    <meta property="og:image" content="https://mindsoap.net/images/2026-12-17.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="/js/site.js" defer></script>
+</head>
+    <body>
+        <div id="headers"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h1 class="page-header">3.7인치 이잉크 + 피코 1버튼 이북리더 — 실제품이랑 비교해 보니 껌상자 그 자체 ㅋㅋ <small>2026-12-17</small></h1>
+        </div>
+      </div>
+      <div class="row">
+      <div class="post">
+      <p>
+        <strong>Raspberry Pi Pico + WeAct Studio 3.7" E-Paper (240×416, UC8253) + Waveshare 3.7V 600mAh LiPo + TP4056 충전 모듈 + 3D 프린팅 케이스</strong><br>
+        <br>
+        <img src="/images/2026-12-17.jpg" alt="커팅 매트 위에서 시중 소형 이북리더(왼쪽)와 흰색 3D 프린팅 케이스에 넣은 3.7인치 피코 1버튼 자작 이북리더(오른쪽)를 나란히 비교한 모습"><br>
+        <br>
+        <strong>1. 실제품 옆에 두니까 너무 웃긴데, 이게 또 되게 재밌다 ㅋㅋ</strong><br>
+        WeAct Studio 3.7인치 이잉크 패널이랑 라즈베리파이 피코로 만든 1버튼 이북리더를 드디어 흰색 3D 프린팅 케이스에 조립해 봤다. 다 만들고 나서 시중 이북리더 옆에 나란히 놓아 보니까… 너무 웃기긴 한데 되게 재밌다. ㅋㅋ<br>
+        <br>
+        솔직히 이북리더라기보다는 무슨 <strong>껌상자</strong> 같이 생기긴 했는데, 실제로 손에 쥐어 보면 크기도 꽤 적당하고 버튼감도 좋아서 생각보다 진짜 책 읽을 수 있을 것 같다. ^^<br>
+        <br>
+        <strong>2. 조립하다 식은땀 한 번, 그리고 1버튼 기능 꽉 채우기</strong><br>
+        <br>
+        <img src="/images/2026-12-17-01.jpg" alt="흰색 3D 프린팅 케이스 측면에 뚫린 네모난 구멍으로 튀어나온 택트 버튼과 뒷면 미끄럼 방지 홈 모습"><br>
+        <br>
+        조립 전에 갑자기 화면이 안 나와서 패널 고장 난 줄 알고 잠깐 식은땀 흘렸는데, 확인해 보니 뒷면 FPC 케이블 걸쇠가 살짝 들린 거였다. ㅋㅋ 걸쇠 제대로 딸깍 잠그고 바로 기능도 세로 모드 기준으로 싹 손봤다.<br>
+        <br>
+        - <strong>세로 보기 전환</strong>: 우측 90° 회전(<code>ORIENTATION_0</code>, 240×416, 한 줄 28자 × 27줄) + 하단 배터리·진행률(<code>%</code>)·페이지(<code>3/595</code>) 표시<br>
+        - <strong>1번 클릭</strong>: 다음 페이지<br>
+        - <strong>2번 연속 클릭</strong>: 이전 페이지 (길게 누르는 것보다 훨씬 편하다)<br>
+        - <strong>3번 연속 클릭</strong>: <code>Go to Page 1?</code> 확인 팝업 → 한 번 더 누르면 맨 앞으로, 4.5초 가만히 있으면 자동 취소<br>
+        - <strong>길게 누르기 (~0.5초)</strong>: 전체 화면 퀵 메뉴 (<code>+10 / -10 Pages</code>, <code>Full Refresh</code>, <code>Dark Mode</code>, <code>Rotate 180 deg</code>, <code>Books</code>)<br>
+        <br>
+        처음엔 본문 위에 작은 팝업 메뉴를 띄워 봤는데 잔상 때문에 알아보기 힘들고 연속 부분 갱신도 먹통이 되길래, 매번 <code>init_fast()</code>를 타게 고치고 메뉴를 아예 2배 크기 반전 바로 크게 바꿨더니 훨씬 깔끔하다. 그리고 피코 남는 공간이 700KB 정도라 장편 1~2권이나 단편 서너 권은 거뜬히 들어가는데, 내가 버튼 조합을 절대 못 외울 것 같아서 영어로 짧게 적은 <code>manual.txt</code>도 책 목록에 같이 넣어 뒀다. ㅋㅋ<br>
+        <br>
+        <strong>3. 옆면은 스위치, 뚜껑 열어 보면 캡톤 테이프 파티</strong><br>
+        <br>
+        <img src="/images/2026-12-17-02.jpg" alt="두툼한 직사각형 껌상자 모양의 흰색 3D 프린팅 케이스 반대쪽 옆면에 전원 슬라이드 스위치가 달린 모습"><br>
+        <br>
+        반대쪽 옆면에는 전원 슬라이드 스위치를 달아 뒀다. 두께를 옆에서 보면 진짜 영락없는 껌상자다. ㅋㅋ 배터리로 쓸 때는 대기 중에 <code>machine.lightsleep</code>으로 재우고 버튼 인터럽트로 깨우게 해 둬서 전원 켜고 다니기에도 부담이 덜하다.<br>
+        <br>
+        <img src="/images/2026-12-17-03.jpg" alt="슬라이딩 뒷뚜껑을 연 내부에 3.7인치 이잉크 모듈과 피코 보드, Waveshare 3.7V 600mAh 배터리, TP4056 충전 모듈이 캡톤 테이프로 고정된 모습"><br>
+        <br>
+        슬라이딩 뒷뚜껑을 열어 보면 안쪽에 Waveshare 3.7V 600mAh LiPo 배터리랑 피코, USB-C 충전 모듈(4.2V 1A), 배선들이 캡톤 테이프와 함께 꽉 들어차 있다. <a href="/2026/2026-12-14.html">첫 납땜</a> 때랑 비교하면 그래도 나름 케이스 안에 쏙 들어가게 정리돼서 뿌듯하다.<br>
+        <br>
+        <strong>4. 그나저나 또 이북리더네 ㅋㅋㅋ</strong><br>
+        만들고 나서 생각해 보니 자작하는데 계속 이잉크로 이북리더만 만들고 있다. ㅋㅋㅋ 좋아서 만드는 거긴 한데 이쯤 되니 좀 웃기기도 해서, 조만간은 <strong>발통 달린 로봇</strong>이랑 <strong>키보드</strong>도 한 번 만들어 볼 생각이다. ^^<br>
+      </p>
+      </div>
+      </div>
+      <div class="row text-center year-nav-row">
+        <div id="footers"></div>
+      </div>
+    </div>
+    <div class="container">
+      <hr>
+      <footer>
+        <div class="row">
+          <div class="col-lg-12">
+            <p>Copyright &copy; mindsoap.net  <span id="getCurrentDate"></span></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      document.getElementById("getCurrentDate").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

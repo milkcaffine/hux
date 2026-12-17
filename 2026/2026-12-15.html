@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="피코 2 W에서 테스트하던 4.2인치 흑적 이잉크 랜덤 책 문구 액자를 ESP32-C3으로 옮기고, 선정리까지 한결 깔끔하게 마감해 3D 프린팅 케이스에 넣은 기록">
+    <meta name="author" content="HML">
+    <title>ESP32-C3 + 4.2인치 흑적 이잉크 랜덤 책 문구 액자 — 납땜 2일차 선정리 — mindsoap</title>
+    <link href="/css/bootstrap.css" rel="stylesheet">
+    <link href="/css/3-col-portfolio.css" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:site_name" content="mindsoap">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ESP32-C3 + 4.2인치 흑적 이잉크 랜덤 책 문구 액자 — 납땜 2일차 선정리 — mindsoap">
+    <meta property="og:description" content="피코 2 W에서 테스트하던 4.2인치 흑적 이잉크 랜덤 책 문구 액자를 ESP32-C3으로 옮기고, 선정리까지 한결 깔끔하게 마감해 3D 프린팅 케이스에 넣은 기록">
+    <meta property="og:url" content="https://mindsoap.net/2026/2026-12-15.html">
+    <meta property="og:image" content="https://mindsoap.net/images/2026-12-15.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="/js/site.js" defer></script>
+</head>
+    <body>
+        <div id="headers"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h1 class="page-header">ESP32-C3 + 4.2인치 흑적 이잉크 랜덤 책 문구 액자 — 납땜 2일차 선정리 <small>2026-12-15</small></h1>
+        </div>
+      </div>
+      <div class="row">
+      <div class="post">
+      <p>
+        <strong>ESP32-C3 + WeAct Studio 4.2" E-Paper (Black/Red) + LiPo Battery + 3D Printed Case</strong><br>
+        <br>
+        <img src="/images/2026-12-15.jpg" alt="흰색 3D 프린팅 케이스에 담긴 4.2인치 흑적 이잉크 화면에 마사 웰스의 Rogue Protocol 문구가 표시된 모습"><br>
+        <br>
+        <strong>1. 피코 2 W에서 ESP32-C3으로</strong><br>
+        Pi Zero 2 W 허브에 올려놓은 책들 중에서 랜덤 문구를 불러와 30분마다 띄워 주는 4.2인치 흑적(3색) 이잉크 디스플레이 프로젝트다. 원래는 테스트용으로 Raspberry Pi Pico 2 W에 먼저 만들어 봤는데, 배터리 효율도 그렇고 가격도 더 저렴한 <strong>ESP32-C3</strong>이 이런 용도에 훨씬 잘 어울릴 것 같아 보드를 옮겼다.<br>
+        <br>
+        테스트 삼아 띄워 본 화면에는 마사 웰스(Martha Wells)의 <em>Rogue Protocol</em> 구절이 붉은 제목·구분선과 함께 깔끔하게 올라왔다.<br>
+        <br>
+        <strong>2. 납땜 2일차, 선정리를 궁리하니 확실히 나아졌다 ㅋㅋ</strong><br>
+        <br>
+        <img src="/images/2026-12-15-01.jpg" alt="흰색 3D 프린팅 케이스 내부에 4.2인치 이잉크 모듈과 배터리, ESP32-C3, 충전 모듈이 캡톤 테이프와 커넥터로 정리된 모습"><br>
+        <br>
+        어제 태어나서 처음 납땜을 해 보고 오늘은 선정리를 어떻게 할지 머리를 좀 굴려 가면서 작업했더니 어제보다 훨씬 나아졌다. ㅋㅋ<br>
+        모듈이랑 배터리, 충전 보드 위치를 케이스 안에서 어떻게 배치할지 맞춰 가며 땜질을 해 보니 나름 손에 익는 느낌이라, 어쩌면 납땜에 소질이 좀 있는 건가 싶은 생각도 든다.<br>
+        <br>
+        <img src="/images/2026-12-15-02.jpg" alt="4.2인치 이잉크 모듈 뒷면과 배터리 위에 캡톤 테이프로 절연한 ESP32-C3 및 전원 배선이 연결된 측면 모습"><br>
+        <br>
+        <strong>3. 케이스 출력까지</strong><br>
+        전면 베젤과 내부 공간에 딱 맞게 3D 프린팅 케이스도 출력해서 끼워 넣는 중이다. 뒷판까지 덮어 마무리하면 책상 위에서 30분마다 책 속 문구를 바꿔 띄워 주는 조용한 이잉크 액자가 될 것 같다.<br>
+      </p>
+      </div>
+      </div>
+      <div class="row text-center year-nav-row">
+        <div id="footers"></div>
+      </div>
+    </div>
+    <div class="container">
+      <hr>
+      <footer>
+        <div class="row">
+          <div class="col-lg-12">
+            <p>Copyright &copy; mindsoap.net  <span id="getCurrentDate"></span></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      document.getElementById("getCurrentDate").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
