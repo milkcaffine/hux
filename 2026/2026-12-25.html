@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="부품바구니에 굴러다니던 인터넷 없는 피코와 ESP32-C3 슈퍼미니를 퍼프보드에 올리고, 버튼 일곱 개를 선 두 개로 이어 만든 블루투스 키보드. 사이버덱 연습으로 시작했는데 생각보다 쓸모가 있었던 기록">
+    <meta name="author" content="HML">
+    <title>피코에 버튼 일곱 개, C3에는 선 두 개 — 사이버덱 연습용 블루투스 키보드 ㅋㅋ — mindsoap</title>
+    <link href="/css/bootstrap.css" rel="stylesheet">
+    <link href="/css/3-col-portfolio.css" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:site_name" content="mindsoap">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="피코에 버튼 일곱 개, C3에는 선 두 개 — 사이버덱 연습용 블루투스 키보드 ㅋㅋ — mindsoap">
+    <meta property="og:description" content="부품바구니에 굴러다니던 인터넷 없는 피코와 ESP32-C3 슈퍼미니를 퍼프보드에 올리고, 버튼 일곱 개를 선 두 개로 이어 만든 블루투스 키보드. 사이버덱 연습으로 시작했는데 생각보다 쓸모가 있었던 기록">
+    <meta property="og:url" content="https://mindsoap.net/2026/2026-12-25.html">
+    <meta property="og:image" content="https://mindsoap.net/images/2026-12-25.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="/js/site.js" defer></script>
+</head>
+    <body>
+        <div id="headers"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h1 class="page-header">피코에 버튼 일곱 개, C3에는 선 두 개 — 사이버덱 연습용 블루투스 키보드 ㅋㅋ <small>2026-12-25</small></h1>
+        </div>
+      </div>
+      <div class="row">
+      <div class="post">
+      <p>
+        <strong>Raspberry Pi Pico + ESP32-C3 SuperMini + 큰 버튼 × 4 + 작은 택트 버튼 × 3 + 슬라이드 스위치 + 만능기판(퍼프보드)</strong><br>
+        <br>
+        <img src="/images/2026-12-25.jpg" alt="맥 키보드 위에 올려 둔 퍼프보드 자작 블루투스 키보드. 아래쪽 USB-C 피코, 위쪽 ESP32-C3 슈퍼미니에 빨간 LED가 켜져 있고, 오른쪽에는 큰 버튼 네 개와 작은 버튼 세 개, 슬라이드 스위치가 있다"><br>
+        <br>
+        <strong>1. 부품바구니에서 사이버덱 연습을 시작했다</strong><br>
+        부품바구니에 굴러다니는 부품 중에, 인터넷이 안 되는 피코랑 ESP32 계열이 또 눈에 들어왔다. 나중에 키보드랑 화면을 붙인 사이버덱을 만들어 볼 생각이라, 그 연습 삼아 보드 두 개를 연결하는 키보드부터 만들어 보기로 했다. ㅋㅋ<br>
+        <br>
+        <img src="/images/2026-12-25-01.jpg" alt="완성된 퍼프보드 키보드 옆에 회색 부품바구니가 놓여 있다. 바구니 안에는 다른 보드와 버튼, 전선, 모듈이 섞여 있다"><br>
+        <br>
+        어제 밤부터 퍼프보드 위에 부품을 이리저리 올려 보면서 자리를 잡아 봤다. 지금은 버튼이 일곱 개다. 큰 버튼 네 개랑 작은 버튼 세 개. <a href="/2026/2026-12-23-2nd.html">그저께 만든 여섯 버튼 장난감</a>이랑은 또 다른 구성이다.<br>
+        <br>
+        <strong>2. 피코에 키를 달고, C3에는 선 두 개만</strong><br>
+        <br>
+        <img src="/images/2026-12-25-02.jpg" alt="부품을 올리기 전 퍼프보드 앞면. 피코와 버튼이 앉을 자리에 맞춰 패드가 납땜되어 있고, 옆에는 부품 케이스와 니퍼가 보인다"><br>
+        <br>
+        처음엔 퍼프보드에 패드를 찍어 두는 것부터 했다. 피코랑 버튼이 앉을 자리를 미리 잡아 두니, 나중에 선을 잇기가 한결 수월했다.<br>
+        <br>
+        키는 피코 쪽에 연결하고, 크기가 작은 <strong>ESP32-C3 슈퍼미니</strong>에는 선 두 개로만 이었다. 피코가 버튼을 읽고, C3가 블루투스로 키를 보내는 식이다. 보드 두 개를 이렇게 나눠 쓰는 작업이 생각보다 재미있었다. 피코는 인터넷이 없어도 되고, 작은 C3가 무선만 맡으면 되니까 역할이 깔끔하다. ^^<br>
+        <br>
+        <img src="/images/2026-12-25-03.jpg" alt="퍼프보드 뒷면 납땜 사진. 빨간 선과 검은 선, 흰 배선이 버튼과 보드 사이를 오가고, 왼쪽에는 흰색 배터리 커넥터가 나와 있다"><br>
+        <br>
+        뒷면은 역시 날것이다. 빨간 선, 검은 선, 흰 선이 제멋대로 오가서 사진으로 보니까 더 웃기다. ㅋㅋ 그래도 피코랑 C3가 선 두 개로 이어져 있으니, 나중에 한쪽만 바꿔 끼우기도 쉬울 것 같다.<br>
+        <br>
+        <strong>3. 버튼 일곱 개로도 꽤 쓸 만하다</strong><br>
+        <br>
+        <img src="/images/2026-12-25-04.jpg" alt="퍼프보드 키보드를 위에서 내려다본 사진. 왼쪽 위 USB-C 피코, 오른쪽 위 ESP32-C3 슈퍼미니, 큰 버튼 네 개와 작은 버튼 세 개, 슬라이드 스위치가 보인다"><br>
+        <br>
+        앞면은 왼쪽에 피코, 오른쪽 위에 C3 슈퍼미니, 그 아래 큰 버튼 네 개, 맨 아래 작은 버튼 세 개다. 옆에는 전원 슬라이드 스위치도 달아 뒀다. 블루투스 이름은 <code>PicoC3_Pad</code>로 잡아 뒀다.<br>
+        <br>
+        작은 버튼 하나로 모드를 바꾸면, 같은 일곱 개 버튼이 이북 넘김, 스크롤, 미디어 키로 바뀐다. 거창한 풀키보드는 아닌데, 책 넘기거나 음악 틀 때는 이 정도면 충분하다. <a href="/2026/2026-12-19.html">저번에 만든 매크로 키보드</a>처럼, 필요한 기능만 넣으니 책상 위에 두고 쓰게 된다.<br>
+        <br>
+        <strong>4. 요즘 퍼프보드에 뭐만 붙이게 된다</strong><br>
+        요즘 계속 퍼프보드에 부품을 붙여서 뭔가를 만들고 있다. 있는 부품을 조합해서 하는 게 재밌는 것 같다. ㅋㅋ 보드를 소비하는 것도 좋지만, 간단한 납땜 프로젝트로 라디오 같은 것도 몇 개 사 봤는데, 일단 그거 하고, 키보드 하고, 발 달린 로봇 만들고… 생각보다 할 게 쌓였다.<br>
+        <br>
+        그런데 <a href="/2026/2026-12-20.html">이잉크 프로젝트</a>도, 매크로 키도, 오늘 만든 블루투스 키보드도, 필요한 기능을 넣어서 만드니 실제로 꽤 쓸모가 있어서 신기하다. 장난감으로 시작했는데, 막상 옆에 두면 손이 간다. ^^<br>
+      </p>
+      </div>
+      </div>
+      <div class="row text-center year-nav-row">
+        <div id="footers"></div>
+      </div>
+    </div>
+    <div class="container">
+      <hr>
+      <footer>
+        <div class="row">
+          <div class="col-lg-12">
+            <p>Copyright &copy; mindsoap.net  <span id="getCurrentDate"></span></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      document.getElementById("getCurrentDate").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
